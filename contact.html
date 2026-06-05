@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Contact</title>
+    <style>
+        body {
+            font-family: 'Poppins';
+            background-color: rgb(200, 210, 214);
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            color: #eee;
+            background-color: #431A97;
+            font-weight: bold;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        nav a {
+            text-decoration: none;
+            color: white;
+            margin-left: 25px;
+        }
+        .nav-icons{
+            padding-right: 50px;
+        }
+
+        /* wallpaper */
+        .banner{
+            background: url(task/wallpaper.jpg) center;
+            background-size: cover; 
+            height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .bannercontent h1{
+            color: white;
+            font-size: xxx-large;
+            margin-top: 200px;
+        }
+        .search-bar {
+            width: 450px;
+            display: flex;
+            background-color: #fff;
+            border: 1px solid grey;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-left: 130px;
+        }
+        .search-bar input {
+            flex-grow: 1;
+            border: none;
+            padding: 25px;
+            font-size: 16px;
+            outline: none;
+        }
+        .btnn {
+            background-color: #76C01D;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* icons */
+        .benefits-section1 h2{
+            color: #431A97;
+            text-align: center;
+            border-radius: 10px;
+            font-size: xx-large;
+        }
+        .benefits-section1 p{
+            text-align: center;
+            border-radius: 10px;
+            line-height: 1.6;
+            font-size: large;
+        }
+        .benefit-grid1 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 30px 80px;
+        }
+        .benefit-item1 {
+            background-color: white;
+            padding: 30px;
+            margin: 10px;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            border: 1px solid #eee;
+        }
+        .benefit-item1 h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+        .benefit-item1 i {
+            display: flex;
+            justify-content: center;
+            font-size: 30px;
+            color: #431A97;
+            background-color: white;
+            padding: 5px;
+            margin-bottom: 15px;
+        }
+
+        /* send us a message */
+        .container {
+            padding-top: 5px;
+            padding-left: 200px;
+            padding-right: 200px;
+        }
+        h1, h2 {
+            color: #431A97; /* Dark blue for main headings */
+            text-align: center;
+            font-weight: 700;
+        }
+        p {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        /* --- Contact Form Styling --- */
+        .contact-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .input-group {
+            flex: 1 1 calc(50% - 10px); /* Two columns layout */
+            display: flex;
+            flex-direction: column;
+        }
+        .full-width {
+            flex: 1 1 100%; /* Single column for email and message */
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-weight: 1000;
+            margin-bottom: 5px;
+        }
+        /* Blue Gradient Input Fields */
+        .blue-input {
+            border: none;
+            padding: 12px 15px;
+            border-radius: 5px;
+            font-size: 16px;
+            /* The specific light blue gradient from the image */
+            background: linear-gradient(to bottom, #A9E2F9, #6AC3E8);
+            box-shadow: inset 0px 3px 3px white;
+            color: #333;
+            transition: box-shadow 0.2s;
+        }
+        .blue-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px white; /* Focus ring */
+        }
+        textarea.blue-input {
+            resize: vertical;
+            min-height: 100px; /* Make the message box larger */
+        }
+        /* Green Submit Button */
+        .submit-button {
+            margin-top: 10px;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            /* Green gradient with subtle shadow */
+            background: linear-gradient(to bottom, #86C153, #6B9F40);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- FAQ Section --- */
+        /* .separator {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 40px 0;
+        } */
+        .faq-header h2 {
+            color: #431A97;
+            font-size: xx-large;
+            margin-bottom: 5px;
+        }
+        .faq-header p {
+            font-size: large;
+            margin-bottom: 40px;
+        }
+        .faq-item {
+            margin-bottom: 10px;
+            list-style: none; /* Removes the default details arrow */
+            cursor: pointer;
+        }
+        /* Accordion Question Bar Styling (Summary tag) */
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            font-weight: 700;
+            color: white;
+            /* The Purple/Dark Gradient from the image */
+            background: linear-gradient(to right, #4B0082, #8A2BE2);
+            transition: background 0.3s;
+            user-select: none; /* Prevent text selection */
+        }
+        /* Dropdown Arrow Styling (Down Arrow icon) */
+        .arrow-down {
+            margin-left: 10px;
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 5px solid white; /* Triangle pointing down */
+            transition: transform 0.3s;
+        }
+        /* Rotate arrow when open */
+        .faq-item[open] .arrow-down {
+            transform: rotate(180deg);
+            border-bottom: 5px solid white;
+            border-top: none;
+        }
+        /* Answer Content Styling */
+        .faq-answer {
+            padding: 15px 20px;
+            background-color: #fff;
+            border-left: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+            border-radius: 0 0 5px 5px;
+        }
+        .faq-answer p {
+            text-align: left;
+            margin: 0;
+            color: #555;
+        }
+
+        /* still have questions */
+        .theme-showcase-section h2{
+            color: black;
+            margin: 20px 430px;
+            padding: 5px;
+            border-radius: 10px;
+        }
+        .btn-secondary {
+            background-color: white;
+            color: #431A97;
+            border: none;
+            padding: 10px 10px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        .btn-text-center{
+            text-align: center;	
+        }
+        .btn-secondary:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        /* cta section */
+        .cta-section {
+            width: 50%;
+            background-color: #431A97; 
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            margin-bottom: 50px;
+            margin-left: 300px;
+            margin-top: 20px;
+        }
+        .cta-section h2{
+            color: white;
+            font-size: xxx-large;
+        }
+        .cta-section i{
+            color: #76C01D;
+            font-size: xxx-large;
+        }
+        .cta-section p{
+            font-size: large;
+        }
+        .cta-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .cta-text {
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            line-height: 1.6;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .cta-buttons i{
+            color: #76C01D;
+            font-size: medium;
+        }
+
+        /* --- FOOTER --- */
+        .main-footer {
+            background-color: #431A97;
+            color: white;
+            padding: 40px 40px 0;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 30px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .footer-logo {
+            font-style: italic;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .footer-links-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            flex-grow: 1;
+            margin-left: 50px;
+        }
+        .footer-column a {
+            display: block;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .footer-column h4 {
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: underline;
+            margin-bottom: 15px;
+        }
+        .footer-social {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-top: 140px;
+            margin-right: 10px;
+        }
+        .footer-social a {
+            background-color: white;
+            color: #010409;
+            font-size: 18px;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        .footer-social a:hover {
+            background-color: grey;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding: 15px 0;
+            font-size: 12px;
+        }
+        .footer-bottom p{
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo"><i>Thememarket</i></div>
+        <nav>
+            <a href="#">Home</span></a>
+            <a href="#">Themes</a>
+            <a href="#">Templates</a>
+            <a href="#">About Us</a>
+            <a href="#"><span style="border-bottom: 2px solid #76C01D;">Contact</span></a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fa-solid fa-user" style="color: #76C01D;"></i>&nbsp;&nbsp;
+            <i class="fa-solid fa-cart-shopping" style="color: #76C01D;"></i>
+        </div>
+    </header>
+
+    <section class="banner">
+        <div class="bannercontent">
+            <h1>We'd Love to Hear From You</h1>
+            <br>
+            <div class="search-bar">
+                    <input type="text" placeholder="🔍 Search for WordPress, E-commerce...">
+                    <button class="btnn">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits-section1">
+        <h2 class="section-title-featured">Get In Touch</h2>
+        <p class="section-subtitle"> Have questions or need assistance? We're here to help. Reach out to us through any of the
+        following channels.</p>
+        <div class="benefit-grid1">
+            <div class="benefit-item1">
+                <i class="fa-solid fa-envelope"></i>
+                <h4>Email Us</h4>
+                <p>Our team is here to help support@marketplace.com</p>
+            </div>
+            <div class="benefit-item1">
+                <i class="fa-solid fa-phone"></i>
+                <h4>Call Us</h4>
+                <p> Mon-Fri from 9am to 6pm +1 (555) 123-4567</p>
+            </div>
+            <div class="benefit-item1">
+                <i class="fa-solid fa-message"></i>
+                <h4>Live Chat</h4>
+                <p> Get instant support Average response: 2 minutes</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="contact-header">
+            <h1>Send Us a Message</h1>
+            <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+        </div>
+
+        <form class="contact-form">
+            <div class="input-group">
+                <label for="first-name">First Name</label><br>
+                <input type="text" id="first-name" name="first-name" class="blue-input">
+            </div>
+
+            <div class="input-group">
+                <label for="last-name">Last Name</label><br>
+                <input type="text" id="last-name" name="last-name" class="blue-input">
+            </div>
+
+            <div class="full-width">
+                <label for="email">Email Address</label><br>
+                <input type="email" id="email" name="email" class="blue-input large-input">
+            </div>
+
+            <div class="full-width">
+                <label for="message">Message</label><br>
+                <textarea id="message" name="message" rows="6" class="blue-input large-input"></textarea>
+            </div>
+            <button type="submit" class="submit-button">Send Message</button>
+        </form>
+
+        <section class="faq-section">
+            <div class="faq-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Quick answers to common questions</p>
+            </div>
+
+            <div class="accordion">
+                <details class="faq-item">
+                    <summary class="faq-question">What are your support hours? <span class="arrow-down"></span></summary>
+                    <div class="faq-answer">
+                        <p>Our support team is available Monday through Friday, 9 AM to 5 PM local time.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">How quickly will I get a response? <span class="arrow-down"></span></summary>
+                    <div class="faq-answer">
+                        <p>We typically respond to all inquiries within 24 hours.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Do you offer phone support? <span class="arrow-down"></span></summary>
+                    <div class="faq-answer">
+                        <p>Phone support is available for our premium tier clients. General support is via email.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Can I schedule a demo or consultation? <span class="arrow-down"></span></summary>
+                    <div class="faq-answer">
+                        <p>Yes, please mention this in your message, and we will schedule a time that works for you.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Where is your company located? <span class="arrow-down"></span></summary>
+                    <div class="faq-answer">
+                        <p>We are a remote-first company, with employees located all around the globe.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+    </div>
+
+    <div class="theme-showcase-section">
+        <h2 class="section-title-featured">Still have questions?</h2>
+        <div class="btn-text-center">
+            <button class="btn-secondary">Visit help Center</button>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <i class="fa-regular fa-circle-check"></i><br>
+        <h2 class="cta-title">We're Here to Help</h2>
+        <p class="cta-text">Our dedicated support team is committed to providing you with the best experience. Whether you 
+        need technical assistance, have sales questions, or just want to say hello, we're always happy to hear from you.</p>
+        <div class="cta-buttons">
+            <i class="fa-regular fa-circle-check"></i>24-hour response time
+            <i class="fa-regular fa-circle-check"></i>Expert support team
+            <i class="fa-regular fa-circle-check"></i>Multiple contact options
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-logo">ThemeMarket</div>
+            <div class="footer-links-grid">
+                <div class="footer-column">
+                    <a href="#">All Items</a>
+                    <a href="#">WordPress Themes</a>
+                    <a href="#">HTML Templates</a>
+                    <a href="#">UI Templates</a>
+                    <a href="#">Plugins</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Press</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Documentation</a>
+                    <a href="#">Forums</a>
+                    <a href="#">Contact Support</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">License Agreement</a>
+                </div>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 ThemeMarket. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

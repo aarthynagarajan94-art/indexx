@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>About Us</title>
+    <style>
+        body {
+            font-family: 'Poppins';
+            background-color: rgb(200, 210, 214);
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            color: #eee;
+            background-color: #431A97;
+            font-weight: bold;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        nav a {
+            text-decoration: none;
+            color: white;
+            margin-left: 25px;
+        }
+        .nav-icons{
+            padding-right: 50px;
+        }
+
+        /* wallpaper */
+        .banner{
+            background: url(task/wallpaper.jpg) center;
+            background-size: cover; 
+            height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .bannercontent h1{
+            color: white;
+            font-size: xxx-large;
+            margin-top: 200px;
+        }
+        .search-bar {
+            width: 450px;
+            display: flex;
+            background-color: #fff;
+            border: 1px solid grey;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-left: 130px;
+        }
+        .search-bar input {
+            flex-grow: 1;
+            border: none;
+            padding: 25px;
+            font-size: 16px;
+            outline: none;
+        }
+        .btnn {
+            background-color: #76C01D;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* save on ui template */
+        .benefits-section {
+            background-color: rgb(200, 210, 214);
+        }
+        .benefits-section h2{
+            color: #431A97;
+            text-align: center;
+            padding: 5px 10px;
+            margin: 30px 430px 0px;
+            border-radius: 10px;
+        }
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 80px;
+        }
+        .benefit-item {
+            background-color: white;
+            padding: 30px;
+            margin: 10px;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            border: 1px solid #eee;
+        }
+        .benefit-item i {
+            display: flex;
+            justify-content: center;
+            font-size: 30px;
+            color: #76C01D;
+            background-color: white;
+            padding: 5px;
+            margin-bottom: 15px;
+        }
+        .benefit-item h4 {
+            color: #431A97;
+            font-size: 20px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .benefit-item p{
+            font-size: 16px;
+            text-align: center;
+        }
+
+        /* icons */
+        .benefit-grid1 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 30px 80px;
+        }
+        .benefit-item1 {
+            background-color: white;
+            padding: 30px;
+            margin: 10px;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            border: 1px solid #eee;
+        }
+        .benefit-item1 h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+        .benefit-item1 i {
+            display: flex;
+            justify-content: center;
+            font-size: 30px;
+            color: #431A97;
+            background-color: white;
+            padding: 5px;
+            margin-bottom: 15px;
+        }
+
+        /* our core values */
+        .benefits-section1 h2{
+            color: #431A97;
+            text-align: center;
+            border-radius: 10px;
+        }
+        .benefits-section1 p{
+            text-align: center;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        /* meet our team */
+        .team-container {
+            padding: 10px;
+        }
+        .team-container h2{
+            color: #431A97;
+            text-align: center;
+        }
+        .team-container p{
+            text-align: center;
+            padding-bottom: 10px;
+        }
+        .team-grid {
+            display: grid;
+            /* 3 columns on large screens, adjusted for smaller viewports */
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 15px; 
+            margin-bottom: 50px;
+        }
+        .member-card {
+            width: 80%;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff;
+            transition: transform 0.3s ease;
+            margin-left: 40px;
+            padding: 0px;
+        }
+        .member-image {
+            width: 100%;
+            /* 1:1 aspect ratio for a square/uniform look, adjust as needed */
+            aspect-ratio: 1 / 1; 
+            object-fit: cover;
+            display: block;
+        }
+        .member-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            background-color: #431A97; /* Dark overlay from the image */
+            color: white;
+            text-align: center;
+        }
+        .name {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin: 0;
+        }
+        .title {
+            font-size: 0.9rem;
+            font-weight: 400;
+            margin: 0;
+            color: white;
+        }
+
+        /* cta section */
+        .cta-section {
+            width: 50%;
+            background-color: #431A97; 
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            margin-bottom: 50px;
+            margin-left: 300px;
+        }
+        .cta-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .cta-text {
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            line-height: 1.6;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .btn {
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-primary {
+            background-color: #76C01D; 
+            color: white;
+        }
+        .btn-secondary {
+            background-color: white;
+            color: #431A97;
+        }
+
+        /* --- FOOTER --- */
+        .main-footer {
+            background-color: #431A97;
+            color: white;
+            padding: 40px 40px 0;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 30px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .footer-logo {
+            font-style: italic;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .footer-links-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            flex-grow: 1;
+            margin-left: 50px;
+        }
+        .footer-column a {
+            display: block;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .footer-column h4 {
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: underline;
+            margin-bottom: 15px;
+        }
+        .footer-social {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-top: 140px;
+            margin-right: 10px;
+        }
+        .footer-social a {
+            background-color: white;
+            color: #010409;
+            font-size: 18px;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        .footer-social a:hover {
+            background-color: grey;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding: 15px 0;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo"><i>Thememarket</i></div>
+        <nav>
+            <a href="#">Home</span></a>
+            <a href="#">Themes</a>
+            <a href="#">Templates</a>
+            <a href="#"><span style="border-bottom: 2px solid #76C01D;">About Us</span></a>
+            <a href="#">Contact</a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fa-solid fa-user" style="color: #76C01D;"></i>&nbsp;&nbsp;
+            <i class="fa-solid fa-cart-shopping" style="color: #76C01D;"></i>
+        </div>
+    </header>
+
+    <section class="banner">
+        <div class="bannercontent">
+            <h1> Empowering Creators Worldwide</h1>
+            <br>
+            <div class="search-bar">
+                    <input type="text" placeholder="🔍 Search for WordPress, E-commerce...">
+                    <button class="btnn">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits-section">
+        <h2 class="section-title-featured">Save on UI Templates</h2>
+        <div class="benefit-grid">
+            <div class="benefit-item">
+                <i class="fa-solid fa-user"></i>
+                <h4>50K+</h4>
+                <p>Active Users</p>
+            </div>
+            <div class="benefit-item">
+                <i class="fa-solid fa-download"></i>
+                <h4>2.5M+</h4>
+                <p>Downloads</p>
+            </div>
+            <div class="benefit-item">
+                <i class="fa-solid fa-medal"></i>
+                <h4>15K+</h4>
+                <p>Products</p>
+            </div>
+            <div class="benefit-item">
+                <i class="fa-solid fa-globe"></i>
+                <h4>150+</h4>
+                <p>Countries</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits-section">
+        <div class="benefit-grid1">
+            <div class="benefit-item1">
+                <i class="fa-solid fa-circle-notch"></i>
+                <h4>Our Mission</h4>
+                <p>To democratize web design by providing high-quality, affordable templates and themes that empower creators 
+                to build stunning websites without barriers.</p>
+            </div>
+            <div class="benefit-item1">
+                <i class="fa-regular fa-eye"></i>
+                <h4>Our Vision</h4>
+                <p>To be the world's most trusted marketplace for web templates and themes, known for quality, innovation, 
+                and exceptional customer experience.</p>
+            </div>
+            <div class="benefit-item1">
+                <i class="fa-solid fa-gears"></i>
+                <h4>Our Impact</h4>
+                <p> We've helped over 50,000 creators launch their websites, saving millions in development costs and 
+                countless hours of work.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits-section1">
+        <h2 class="section-title-featured">Our Core Values</h2>
+        <p class="section-subtitle">The principles that guide everything we do</p>
+        <div class="benefit-grid1">
+            <div class="benefit-item1">
+                <i class="fa-solid fa-circle-notch"></i>
+                <h4>Customer First</h4>
+                <p>Everything we do starts with our customers. We listen, adapt, and continuously improve to deliver the best 
+                experience.</p>
+            </div>
+            <div class="benefit-item1">
+                <i class="fa-regular fa-eye"></i>
+                <h4>Quality Excellence</h4>
+                <p> We maintain the highest standards for every theme and template. Each product is carefully reviewed and 
+                tested.</p>
+            </div>
+            <div class="benefit-item1">
+                <i class="fa-solid fa-gears"></i>
+                <h4>Innovation</h4>
+                <p>We stay ahead of design trends and technology to provide cutting-edge solutions for modern web 
+                development.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="team-container">
+        <h2 class="section-title-featured">Meet Our Team</h2>
+        <p class="section-subtitle">The passionate people behind the platform</p>
+        <div class="team-grid">
+            <div class="member-card">
+                <img src="task/theme market task/Themes Images/girl1.jpg" alt="Sarah Johnson" class="member-image">
+                <div class="member-info">
+                    <p class="name">Sarah Johnson</p>
+                    <p class="title">CEO & Founder</p>
+                </div>
+            </div>
+            <div class="member-card">
+                <img src="task/theme market task/Themes Images/boy1.jpg" alt="Michael Chen" class="member-image">
+                <div class="member-info">
+                    <p class="name">Michael Chen</p>
+                    <p class="title">CTO</p>
+                </div>
+            </div>
+            <div class="member-card">
+                <img src="task/theme market task/Themes Images/girl2.jpg" alt="Emily Rodriguez" class="member-image">
+                <div class="member-info">
+                    <p class="name">Emily Rodriguez</p>
+                    <p class="title">Head of Design</p>
+                </div>
+            </div>
+            <div class="member-card">
+                <img src="task/theme market task/Themes Images/boy2.jpg" alt="David Park" class="member-image">
+                <div class="member-info">
+                    <p class="name">David Park</p>
+                    <p class="title">VP of Product</p>
+                </div>
+            </div>
+            <div class="member-card">
+                <img src="task/theme market task/Themes Images/boy3.jpg" alt="James Wilson" class="member-image">
+                <div class="member-info">
+                    <p class="name">James Wilson</p>
+                    <p class="title">Head of Customer Success</p>
+                </div>
+            </div>
+            <div class="member-card">
+                <img src="task/theme market task/Themes Images/boy4.jpg" alt="Lisa Anderson" class="member-image">
+                <div class="member-info">
+                    <p class="name">Lisa Anderson</p>
+                    <p class="title">Head of Marketing</p>
+                </div>
+            </div>
+        </div>
+    </div>    
+
+    <div class="cta-section">
+        <h2 class="cta-title">Ready to Start Creating?</h2>
+        <p class="cta-text">Join thousands of designers and developers who trust our platform to build amazing websites. Get started today.</p>
+        <div class="cta-buttons">
+            <a href="#" class="btn btn-primary">Brows Templates</a>
+            <a href="#" class="btn btn-secondary">Contact</a>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-logo">ThemeMarket</div>
+            <div class="footer-links-grid">
+                <div class="footer-column">
+                    <a href="#">All Items</a>
+                    <a href="#">WordPress Themes</a>
+                    <a href="#">HTML Templates</a>
+                    <a href="#">UI Templates</a>
+                    <a href="#">Plugins</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Press</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Documentation</a>
+                    <a href="#">Forums</a>
+                    <a href="#">Contact Support</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">License Agreement</a>
+                </div>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 ThemeMarket. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

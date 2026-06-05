@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Template</title>
+    <style>
+        body {
+            font-family: 'Poppins';
+            background-color: rgb(200, 210, 214);
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            color: #eee;
+            background-color: #431A97;
+            font-weight: bold;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        nav a {
+            text-decoration: none;
+            color: white;
+            margin-left: 25px;
+        }
+        .nav-icons{
+            padding-right: 50px;
+        }
+
+         /* --- Main Sections Layout --- */
+        section {
+            padding: 20px;
+            background-color: rgb(200, 210, 214);
+        }
+        /* --- HERO SECTION --- */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .hero-text-left{
+            width: 400px;
+            height: 300px;
+            margin-left: 50px;
+        }
+        .hero-text-left h1 {
+            font-size: 44px;
+            text-align: center;
+        }
+        .hero-text-left p {
+            text-align: center;
+            font-size: large;
+            line-height: 1.8;
+        }
+        .search-bar {
+            display: flex;
+            background-color: #fff;
+            border: 1px solid grey;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 50px;
+        }
+        .search-bar input {
+            flex-grow: 1;
+            border: none;
+            padding: 15px;
+            font-size: 14px;
+            outline: none;
+        }
+        .btn-search {
+            background-color: #76C01D;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        /* Hero Previews (Tilted Cards) */
+        .hero-previews-right .img1{
+            position: relative;
+            width: 500px;
+            height: 500px; /* Define space for cards to stack */
+            top: 0%;
+            left: 0%;
+            padding-left: 120px;
+        }
+        .hero-previews-right .img2{
+            position: absolute;
+            width: 700px;
+            height: 300px; /* Define space for cards to stack */
+            bottom: 0%;
+            left: 0%;
+            padding-left: 530px;
+        }
+        
+         /* --- THEME SHOWCASE SECTIONS --- */
+        .theme-showcase-section h2{
+            color: #431A97;
+            text-align: center;
+            margin: 50px 480px;
+        }
+        .theme-showcase-section p{
+            text-align: center;
+            margin: 25px 400px 0px;
+            line-height: 1.6;
+        }
+        .btn-secondary {
+            background-color: #76C01D;
+            color: white;
+            border: none;
+            padding: 10px 10px;
+            border-radius: 5px;
+            font-weight: 400;
+            margin-bottom: 50px;
+            cursor: pointer;
+        }
+        .btn-text-right{
+            text-align: right;	
+        }
+        .btn-secondary:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+        }
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 0px 40px;
+        }
+        .theme-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            padding-bottom: 0px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+        }
+        .theme-image {
+            background-size: cover;
+            background-position: center;
+            transition: transform .2s;
+        }
+        .theme-image:hover {
+            transform: scale(1.1);
+        }
+        /* Specific image placeholders */
+        .theme-image-1 { 
+            background-image: url('task/theme market task/Themes Images/marketing agency.png');
+            width: 400px;
+            height: 200px;
+        }
+        .theme-image-2 { 
+            background-image: url('task/theme market task/Themes Images/online food delivery website.png');
+            width: 400px;
+            height: 200px;
+        }
+        .theme-image-3 { 
+            background-image: url('task/theme market task/Themes Images/admin.jpg');
+            width: 400px;
+            height: 200px;
+        }
+        .theme-title {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .theme-author {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 0px;
+            margin-bottom: 0px;
+        }
+        .rating-sales i {
+            font-size: 8px;
+            color: grey;
+        }
+        .rating-sales {
+            margin-left: 15px;
+            font-size: 15px;
+            text-align: left;
+        }
+        .customer{
+            color: grey;
+        }
+        .btn-live-preview, .cart {
+            background: none;
+            color: blue;
+            border: 1px solid grey;
+            padding: 8px 10px;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+            margin-right: 10px;
+        }
+        .btn-live-preview:hover,
+        .cart:hover {
+            background-color: #431A97;
+            color: white;
+        }
+
+        /* weekly bestsellers */
+        .theme-showcase-section2 h2{
+            color: #431A97;
+            margin: 50px 500px;
+            text-align: center;
+        }
+        .theme-image-4 { 
+            background-image: url('task/theme market task/Themes Images/modern.png');
+            width: 400px;
+            height: 200px;
+        }
+        .theme-image-5 { 
+            background-image: url('task/theme market task/Themes Images/flatsome.jpg');
+            width: 400px;
+            height: 200px;
+        }
+        .theme-image-6 { 
+            background-image: url('task/theme market task/Themes Images/website builder.png');
+            width: 400px;
+            height: 200px;
+        }
+        .theme-image-7 { 
+            background-image: url('task/theme market task/Themes Images/zemix.jpeg');
+            width: 400px;
+            height: 200px;
+        }
+        .theme-image-8 { 
+            background-image: url('task/theme market task/Themes Images/portfolio.jpg');
+            width: 400px;
+            height: 200px;
+        }
+        .theme-image-9 { 
+            background-image: url('task/theme market task/Themes Images/portfolios.png');
+            width: 400px;
+            height: 200px;
+        }
+
+        /* Top sellers */
+        .theme-showcase-section3 h2{
+            color: #431A97;
+            margin: 50px 540px;
+            text-align: center;
+        }
+        .theme-image-10 { 
+            background-image: url('task/theme market task/Themes Images/blogify.jpeg');
+            width: 400px;
+            height: 200px;
+        }
+        .theme-image-11 { 
+            background-image: url('task/theme market task/Themes Images/card-dark.jpg');
+            width: 400px;
+            height: 200px;
+        }
+        .theme-image-12 { 
+            background-image: url('task/theme market task/Themes Images/ecommerce multi purpose.jpg');
+            width: 400px;
+            height: 200px;
+        }
+
+        /* Top clean items */
+        .theme-showcase-section4 h2{
+            color: #431A97;
+            margin: 50px 510px;
+            text-align: center;
+        }
+        .theme-image-13 { 
+            background-image: url('task/theme market task/Themes Images/portfolios.png');
+            width: 400px;
+            height: 200px;
+        }
+        .theme-image-14 { 
+            background-image: url('task/theme market task/Themes Images/videograph.jpg');
+            width: 400px;
+            height: 200px;
+        }
+        .theme-image-15 { 
+            background-image: url('task/theme market task/Themes Images/hero.png');
+            width: 400px;
+            height: 200px;
+        }
+
+        /* --- NEWSLETTER SECTION --- */
+        .newsletter-content {
+            background-color: #431A97;
+            color: white;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 25px 0px;
+        }
+        .newsletter-content h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .newsletter-content p {
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+        .subscribe-form {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .subscribe-form input {
+            background-color: #7b3ff3;
+            padding: 12px 20px;
+            border: 1px solid #ccc;
+            border-radius: 15px;
+            flex-grow: 1;
+            max-width: 350px;
+            outline: none;
+        }
+        .btn-subscribe {
+            background-color: #76C01D;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .privacy-note {
+            font-size: 11px;
+        }
+
+        /* --- TESTIMONIALS SECTION --- */
+        .testimonials-section {
+            text-align: center;
+            padding: 5px 5px;
+        }
+        .testimonials-section h2{
+            background-color: #431A97;
+            color: white;
+            text-align: center;
+            padding: 5px 10px;
+            margin: 5px 470px 0px;
+            border-radius: 10px;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin: 40px 70px;
+        }
+        .testimonial-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);;
+            text-align: left;
+            margin: 25px 50px;
+        }
+        .avatar-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            background-color: #ccc;
+            background-size: cover;
+        }
+        .avatar-1 { background-image: url('task/theme market task/Themes Images/girl1.jpg'); }
+        .avatar-2 { background-image: url('task/theme market task/Themes Images/boy1.jpg'); }
+        .avatar-3 { background-image: url('task/theme market task/Themes Images/girl2.jpg'); }
+        .avatar-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .avatar-info .role {
+            font-size: 12px;
+        }
+        .stars {
+            color: rgb(247, 247, 7);
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+        .quote {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* --- FOOTER --- */
+        .main-footer {
+            background-color: #431A97;
+            color: white;
+            padding: 40px 40px 0;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 30px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .footer-logo {
+            font-style: italic;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .footer-links-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            flex-grow: 1;
+            margin-left: 50px;
+        }
+        .footer-column a {
+            display: block;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .footer-column h4 {
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: underline;
+            margin-bottom: 15px;
+        }
+        .footer-social {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-top: 140px;
+            margin-right: 10px;
+        }
+        .footer-social a {
+            background-color: white;
+            color: #010409;
+            font-size: 18px;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        .footer-social a:hover {
+            background-color: grey;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding: 15px 0;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo"><i>Thememarket</i></div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Themes</a>
+            <a href="#"><span style="border-bottom: 2px solid #76C01D;">Templates</span></a>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fa-solid fa-user" style="color: #76C01D;"></i>&nbsp;&nbsp;
+            <i class="fa-solid fa-cart-shopping" style="color: #76C01D;"></i>
+        </div>
+    </header>
+
+     <section class="hero-section">
+        <div class="hero-text-left">
+            <h1><span style="color: #431A97;">Templates & UI Kits</span></h1>
+            <p> Browse our collection of premium HTML templates, landing pages, and UI kits. Built with modern frameworks and 
+                ready to customize for your next project.</p>
+            <div class="search-bar">
+                <input type="text" placeholder="🔍 Search for WordPress, E-commerce...">
+                <button class="btn-search">Search</button>
+            </div>
+        </div>
+        <div class="hero-previews-right">
+            <img src="task/theme market task/Themes Images/attachment_79323692.png" class="img1">
+            <img src="task/theme market task/Themes Images/creative.jpg" class="img2">
+        </div>
+    </section>
+
+    <section class="theme-showcase-section">
+        <h2 class="section-title-featured">Save on UI Templates</h2>
+        <div class="theme-grid">
+            <div class="theme-card">
+                <div class="theme-image theme-image-1"></div>
+                <h4 class="theme-title">Flatsome - Multi-Purpose</h4>
+                <h6 class="theme-author">by UX-themes</h6>
+                <div style="color: grey; ">_____________________________________________</div><br>
+                <!-- <p class="theme-author">by UX-themes</p> -->
+                    <div class="rating-sales">$99 <br>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-regular fa-star"></i> 6 <br><br>
+                        <div class="customer">205 Sales</div>
+                    </div>
+                    <div class="btn-text-right">
+                        <button class="cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>    
+            </div>
+            <div class="theme-card">
+                <div class="theme-image theme-image-2"></div>
+                <h4 class="theme-title">Horizon - Modern Landing Page Template</h4>
+                <h6 class="theme-author">by UX-themes</h6>
+                <div style="color: grey; ">_____________________________________________</div><br>
+                <!-- <p class="theme-author">by UX-themes</p> -->
+                    <div class="rating-sales">$12 <br>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-regular fa-star"></i> 6 <br><br>
+                        <div class="customer">205 Sales</div>
+                    </div>
+                    <div class="btn-text-right">
+                        <button class="cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>    
+            </div>
+            <div class="theme-card">
+                <div class="theme-image theme-image-3"></div>
+                <h4 class="theme-title">AdminPro - Dashboard UI Kit</h4>
+                <h6 class="theme-author">by UX-themes</h6>
+                <div style="color: grey; ">_____________________________________________</div><br>
+                <!-- <p class="theme-author">by UX-themes</p> -->
+                    <div class="rating-sales">$12 <br>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-regular fa-star"></i> 6 <br><br>
+                        <div class="customer">205 Sales</div>
+                    </div>
+                    <div class="btn-text-right">
+                        <button class="cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>    
+            </div>
+        </div>
+    </section>
+    
+    <section class="theme-showcase-section2">
+        <h2 class="section-title-featured">Weekly Bestsellers</h2>
+        <div class="theme-grid">
+            <div class="theme-card">
+                <div class="theme-image theme-image-4"></div>
+                <h4 class="theme-title">Flatsome - Multi-Purpose</h4>
+                <h6 class="theme-author">by UX-themes</h6>
+                <div style="color: grey; ">_____________________________________________</div><br>
+                <!-- <p class="theme-author">by UX-themes</p> -->
+                    <div class="rating-sales">$99 <br>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-regular fa-star"></i> 6 <br><br>
+                        <div class="customer">205 Sales</div>
+                    </div>
+                    <div class="btn-text-right">
+                        <button class="cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>    
+            </div>
+            <div class="theme-card">
+                <div class="theme-image theme-image-5"></div>
+                <h4 class="theme-title">Food Delivery Website</h4>
+                <h6 class="theme-author">by UX-themes</h6>
+                <div style="color: grey; ">_____________________________________________</div><br>
+                <!-- <p class="theme-author">by UX-themes</p> -->
+                    <div class="rating-sales">$12 <br>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-regular fa-star"></i> 6 <br><br>
+                        <div class="customer">205 Sales</div>
+                    </div>
+                    <div class="btn-text-right">
+                        <button class="cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>    
+            </div>
+            <div class="theme-card">
+                <div class="theme-image theme-image-6"></div>
+                <h4 class="theme-title">AdminPro - Dashboard UI Kit</h4>
+                <h6 class="theme-author">by UX-themes</h6>
+                <div style="color: grey; ">_____________________________________________</div><br>
+                <!-- <p class="theme-author">by UX-themes</p> -->
+                    <div class="rating-sales">$12 <br>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-regular fa-star"></i> 6 <br><br>
+                        <div class="customer">205 Sales</div>
+                    </div>
+                    <div class="btn-text-right">
+                        <button class="cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>    
+            </div>
+            <div class="theme-card">
+                <div class="theme-image theme-image-7"></div>
+                <h4 class="theme-title">ComponentHub - React UI Kit</h4>
+                <h6 class="theme-author">by UX-themes</h6>
+                <div style="color: grey; ">_____________________________________________</div><br>
+                <!-- <p class="theme-author">by UX-themes</p> -->
+                    <div class="rating-sales">$12 <br>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-regular fa-star"></i> 6 <br><br>
+                        <div class="customer">205 Sales</div>
+                    </div>
+                    <div class="btn-text-right">
+                        <button class="cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>    
+            </div>
+            <div class="theme-card">
+                <div class="theme-image theme-image-8"></div>
+                <h4 class="theme-title">Flatsome - Multi-Purpose</h4>
+                <h6 class="theme-author">by UX-themes</h6>
+                <div style="color: grey; ">_____________________________________________</div><br>
+                <!-- <p class="theme-author">by UX-themes</p> -->
+                    <div class="rating-sales">$99 <br>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-regular fa-star"></i> 6 <br><br>
+                        <div class="customer">205 Sales</div>
+                    </div>
+                    <div class="btn-text-right">
+                        <button class="cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>    
+            </div>
+            <div class="theme-card">
+                <div class="theme-image theme-image-9"></div>
+                <h4 class="theme-title">LaunchKit - SaaS Landing Template</h4>
+                <h6 class="theme-author">by P-themes</h6>
+                <div style="color: grey; ">_____________________________________________</div><br>
+                <div class="rating-sales">$99 <br>
+                    <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                    <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                    <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                    <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                    <i class="fa-regular fa-star"></i> 6 <br><br>
+                    <div class="customer">205 Sales</div>
+                </div>
+                <div class="btn-text-right">
+                    <button class="cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                </div>    
+            </div>
+        </div>
+    </section>
+
+    <section class="theme-showcase-section3">
+        <h2 class="section-title-featured">Top Sellers</h2>
+        <div class="theme-grid">
+            <div class="theme-card">
+                <div class="theme-image theme-image-10"></div>
+                <h4 class="theme-title">Flatsome - Multi-Purpose</h4>
+                <h6 class="theme-author">by UX-themes</h6>
+                <div style="color: grey; ">_____________________________________________</div><br>
+                <!-- <p class="theme-author">by UX-themes</p> -->
+                    <div class="rating-sales">$99 <br>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-regular fa-star"></i> 6 <br><br>
+                        <div class="customer">205 Sales</div>
+                    </div>
+                    <div class="btn-text-right">
+                        <button class="cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>    
+            </div>
+            <div class="theme-card">
+                <div class="theme-image theme-image-11"></div>
+                <h4 class="theme-title">Horizon - Modern Landing Page Template</h4>
+                <h6 class="theme-author">by UX-themes</h6>
+                <div style="color: grey; ">_____________________________________________</div><br>
+                <!-- <p class="theme-author">by UX-themes</p> -->
+                    <div class="rating-sales">$12 <br>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-regular fa-star"></i> 6 <br><br>
+                        <div class="customer">205 Sales</div>
+                    </div>
+                    <div class="btn-text-right">
+                        <button class="cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>    
+            </div>
+            <div class="theme-card">
+                <div class="theme-image theme-image-12"></div>
+                <h4 class="theme-title">AdminPro - Dashboard UI Kit</h4>
+                <h6 class="theme-author">by UX-themes</h6>
+                <div style="color: grey; ">_____________________________________________</div><br>
+                <!-- <p class="theme-author">by UX-themes</p> -->
+                    <div class="rating-sales">$12 <br>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-regular fa-star"></i> 6 <br><br>
+                        <div class="customer">205 Sales</div>
+                    </div>
+                    <div class="btn-text-right">
+                        <button class="cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>    
+            </div>
+        </div>
+    </section>
+
+    <section class="theme-showcase-section4">
+        <h2 class="section-title-featured">Top Clean Items</h2>
+        <div class="theme-grid">
+            <div class="theme-card">
+                <div class="theme-image theme-image-13"></div>
+                <h4 class="theme-title">Flatsome - Multi-Purpose</h4>
+                <h6 class="theme-author">by UX-themes</h6>
+                <div style="color: grey; ">_____________________________________________</div><br>
+                <!-- <p class="theme-author">by UX-themes</p> -->
+                    <div class="rating-sales">$99 <br>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-regular fa-star"></i> 6 <br><br>
+                        <div class="customer">205 Sales</div>
+                    </div>
+                    <div class="btn-text-right">
+                        <button class="cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>    
+            </div>
+            <div class="theme-card">
+                <div class="theme-image theme-image-14"></div>
+                <h4 class="theme-title">Horizon - Modern Landing Page Template</h4>
+                <h6 class="theme-author">by UX-themes</h6>
+                <div style="color: grey; ">_____________________________________________</div><br>
+                <!-- <p class="theme-author">by UX-themes</p> -->
+                    <div class="rating-sales">$12 <br>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-regular fa-star"></i> 6 <br><br>
+                        <div class="customer">205 Sales</div>
+                    </div>
+                    <div class="btn-text-right">
+                        <button class="cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>    
+            </div>
+            <div class="theme-card">
+                <div class="theme-image theme-image-15"></div>
+                <h4 class="theme-title">AdminPro - Dashboard UI Kit</h4>
+                <h6 class="theme-author">by UX-themes</h6>
+                <div style="color: grey; ">_____________________________________________</div><br>
+                <!-- <p class="theme-author">by UX-themes</p> -->
+                    <div class="rating-sales">$12 <br>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-regular fa-star"></i> 6 <br><br>
+                        <div class="customer">205 Sales</div>
+                    </div>
+                    <div class="btn-text-right">
+                        <button class="cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>    
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter-section full-width-bg-dark">
+        <div class="newsletter-content">
+            <h2>Stay Updated</h2>
+            <p>Get the latest themes, exclusive deals, and design inspiration delivered to your inbox weekly.</p>
+            <div class="subscribe-form">
+                <input type="email">&nbsp;
+                <button class="btn-subscribe">Subscribe</button>
+            </div>
+            <p class="privacy-note">By subscribing, you agree to our Privacy Policy and consent to receive updates</p>
+        </div>
+    </section>
+
+    <section class="testimonials-section">
+        <h2 class="section-title-testimonial">What Our Customers Say</h2>
+        <p class="section-subtitle">Join thousands of satisfied customers</p>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="avatar-info">
+                    <div class="avatar avatar-1"></div>
+                    <div>
+                        <h4>Sarah Johnson</h4>
+                        <p class="role">Web Developer</p>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="quote">The quality of themes on this marketplace is outstanding. I've built over 20 client 
+                sites using templates from here and they never disappoint.</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="avatar-info">
+                    <div class="avatar avatar-2"></div>
+                    <div>
+                        <h4>Michael Chen</h4>
+                        <p class="role">Agency Owner</p>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="quote">As an agency, we rely on high-quality templates to deliver projects quickly. The variety and quality here are unmatched in the industry.</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="avatar-info">
+                    <div class="avatar avatar-3"></div>
+                    <div>
+                        <h4>Emily Rodriguez</h4>
+                        <p class="role">Freelance Designer</p>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="quote">I love how easy it is to customize these themes. The documentation is excellent and the support from authors is fantastic.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-logo">ThemeMarket</div>
+            <div class="footer-links-grid">
+                <div class="footer-column">
+                    <a href="#">All Items</a>
+                    <a href="#">WordPress Themes</a>
+                    <a href="#">HTML Templates</a>
+                    <a href="#">UI Templates</a>
+                    <a href="#">Plugins</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Press</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Documentation</a>
+                    <a href="#">Forums</a>
+                    <a href="#">Contact Support</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">License Agreement</a>
+                </div>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 ThemeMarket. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
